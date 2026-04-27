@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart City — тест бэкенда</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f1efe8;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.2);
+    --text: #1a1a18;
+    --text2: #5f5e5a;
+    --text3: #888780;
+    --green: #3b6d11; --green-bg: #eaf3de;
+    --amber: #854f0b; --amber-bg: #faeeda;
+    --red:   #a32d2d; --red-bg:   #fcebeb;
+    --blue:  #185fa5; --blue-bg:  #e6f1fb;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a; --surface: #242422; --surface2: #2c2c2a;
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.15);
+      --text: #e8e6de; --text2: #b4b2a9; --text3: #888780;
+      --green: #97c459; --green-bg: #173404;
+      --amber: #ef9f27; --amber-bg: #412402;
+      --red:   #f09595; --red-bg:   #501313;
+      --blue:  #85b7eb; --blue-bg:  #042c53;
+    }
+  }
+
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
+
+  header { background: var(--surface); border-bottom: 0.5px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 15px; font-weight: 500; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+
+  .base-url-wrap { display: flex; align-items: center; gap: 8px; }
+  .base-url-wrap label { font-size: 12px; color: var(--text3); }
+  .base-url-wrap input { font-size: 12px; padding: 5px 10px; border: 0.5px solid var(--border2); border-radius: var(--radius-sm); background: var(--surface2); color: var(--text); width: 220px; }
+
+  .ollama-badge { font-size: 12px; padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+  .ollama-badge.ok  { background: var(--green-bg); color: var(--green); }
+  .ollama-badge.err { background: var(--red-bg);   color: var(--red); }
+  .ollama-badge.checking { background: var(--surface2); color: var(--text3); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+
+  .section-title { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text3); margin-bottom: 12px; }
+
+  .card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+
+  .endpoints-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+
+  .ep-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .ep-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 0.5px solid var(--border); }
+  .method { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; }
+  .method.get  { background: var(--green-bg); color: var(--green); }
+  .method.post { background: var(--blue-bg);  color: var(--blue); }
+  .ep-path { font-family: monospace; font-size: 12px; color: var(--text2); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ep-label { font-size: 12px; color: var(--text3); padding: 4px 14px 10px; }
+  .ep-btn { display: block; width: calc(100% - 28px); margin: 0 14px 12px; padding: 7px; font-size: 13px; background: transparent; border: 0.5px solid var(--border2); border-radius: var(--radius-sm); cursor: pointer; color: var(--text); transition: background .12s; }
+  .ep-btn:hover { background: var(--surface2); }
+  .ep-btn:active { opacity: .7; }
+  .ep-btn.loading { opacity: .5; pointer-events: none; }
+
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--border2); }
+  .status-dot.ok  { background: var(--green); }
+  .status-dot.err { background: var(--red); }
+  .status-dot.loading { background: var(--amber); }
+
+  .response-panel { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); }
+  .rp-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 0.5px solid var(--border); }
+  .rp-title { font-size: 13px; font-weight: 500; }
+  .rp-meta { display: flex; align-items: center; gap: 10px; }
+  .rp-status { font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .rp-status.s200 { background: var(--green-bg); color: var(--green); }
+  .rp-status.s4xx { background: var(--red-bg);   color: var(--red); }
+  .rp-status.s5xx { background: var(--amber-bg); color: var(--amber); }
+  .rp-time { font-size: 12px; color: var(--text3); }
+  .rp-body { padding: 14px 16px; font-family: monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; max-height: 440px; overflow-y: auto; color: var(--text2); }
+  .rp-empty { padding: 32px; text-align: center; color: var(--text3); font-size: 13px; }
+
+  .analyze-section { display: flex; flex-direction: column; gap: 12px; }
+  .analyze-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+  .big-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 500; background: var(--blue-bg); color: var(--blue); border: 0.5px solid var(--blue); border-radius: var(--radius-sm); cursor: pointer; transition: opacity .12s; }
+  .big-btn:hover { opacity: .85; }
+  .big-btn:disabled { opacity: .4; pointer-events: none; }
+
+  .ai-result { border: 0.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .ai-status-bar { padding: 12px 16px; font-weight: 500; font-size: 14px; }
+  .ai-status-bar.normal   { background: var(--green-bg); color: var(--green); }
+  .ai-status-bar.warning  { background: var(--amber-bg); color: var(--amber); }
+  .ai-status-bar.critical { background: var(--red-bg);   color: var(--red); }
+  .ai-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .ai-summary { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .ai-section-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); margin-bottom: 6px; }
+  .alert-list { display: flex; flex-direction: column; gap: 6px; }
+  .alert-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border-radius: var(--radius-sm); border: 0.5px solid var(--border); background: var(--surface2); }
+  .alert-sev { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+  .alert-sev.high   { background: var(--red-bg);   color: var(--red); }
+  .alert-sev.medium { background: var(--amber-bg); color: var(--amber); }
+  .alert-sev.low    { background: var(--green-bg); color: var(--green); }
+  .alert-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .alert-cat  { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .rec-list { display: flex; flex-direction: column; gap: 6px; }
+  .rec-item { padding: 8px 12px; border-radius: var(--radius-sm); border: 0.5px solid var(--border); background: var(--surface2); font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .rec-meta { font-size: 11px; color: var(--text3); margin-top: 3px; }
+  .priority-box { padding: 12px 14px; border-radius: var(--radius-sm); background: var(--blue-bg); border: 0.5px solid var(--blue); font-size: 13px; color: var(--blue); }
+  .scores-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .score-card { padding: 10px; border-radius: var(--radius-sm); border: 0.5px solid var(--border); text-align: center; }
+  .score-card .sc-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+  .score-card .sc-val { font-size: 13px; font-weight: 500; }
+  .score-card.normal   { background: var(--green-bg); }
+  .score-card.normal .sc-val { color: var(--green); }
+  .score-card.warning  { background: var(--amber-bg); }
+  .score-card.warning .sc-val { color: var(--amber); }
+  .score-card.critical { background: var(--red-bg); }
+  .score-card.critical .sc-val { color: var(--red); }
+  .score-card.unknown  { background: var(--surface2); }
+  .score-card.unknown .sc-val { color: var(--text3); }
+
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border2); border-top-color: var(--blue); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--surface2); color: var(--text3); border: 0.5px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Smart City — тест бэкенда</h1>
+  <div class="header-right">
+    <div class="base-url-wrap">
+      <label>URL бэкенда:</label>
+      <input type="text" id="baseUrl" value="http://localhost:8000">
+    </div>
+    <span class="ollama-badge checking" id="ollamaBadge">Проверяем...</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Endpoints -->
+  <div>
+    <div class="section-title">Endpoints — нажми чтобы проверить</div>
+    <div class="endpoints-grid" id="epGrid"></div>
+  </div>
+
+  <!-- Response viewer -->
+  <div class="response-panel" id="responsePanel">
+    <div class="rp-header">
+      <span class="rp-title" id="rpTitle">Ответ</span>
+      <div class="rp-meta">
+        <span class="rp-time" id="rpTime"></span>
+        <span class="rp-status" id="rpStatus" style="display:none"></span>
+      </div>
+    </div>
+    <div class="rp-empty" id="rpEmpty">Нажми на любой endpoint выше</div>
+    <pre class="rp-body" id="rpBody" style="display:none"></pre>
+  </div>
+
+  <!-- AI Analyze -->
+  <div>
+    <div class="section-title">ИИ анализ — главный endpoint</div>
+    <div class="analyze-section">
+      <div class="analyze-card">
+        <div style="font-size:13px; color:var(--text2); margin-bottom:12px;">
+          Нажми <b style="color:var(--text)">«Получить демо-данные»</b> — бэкенд вернёт городские данные.
+          Потом <b style="color:var(--text)">«Запустить ИИ анализ»</b> — отправит их в Ollama.
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="big-btn" id="btnDemo" onclick="loadDemo()" style="flex:1; min-width:180px;">
+            Получить демо-данные
+          </button>
+          <button class="big-btn" id="btnAnalyze" onclick="runAnalyze()" style="flex:1; min-width:180px;" disabled>
+            Запустить ИИ анализ
+          </button>
+        </div>
+      </div>
+
+      <div id="demoDataBox" style="display:none">
+        <div class="ai-section-label" style="margin-bottom:6px">Данные отправленные в /api/ai/analyze</div>
+        <div class="card" style="padding:12px 14px">
+          <pre id="demoDataPre" style="font-family:monospace;font-size:11px;color:var(--text2);white-space:pre-wrap;max-height:180px;overflow-y:auto;line-height:1.5"></pre>
+        </div>
+      </div>
+
+      <div id="aiResultBox" style="display:none">
+        <div class="ai-result" id="aiResult"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const ENDPOINTS = [
+  { method:'GET',  path:'/api/transport/current',  label:'Трафик — текущее' },
+  { method:'GET',  path:'/api/transport/hotspots', label:'Горячие точки на карте' },
+  { method:'GET',  path:'/api/ecology/current',    label:'Экология — текущее' },
+  { method:'GET',  path:'/api/ecology/zones',      label:'AQI по районам' },
+  { method:'GET',  path:'/api/safety/current',     label:'Безопасность — текущее' },
+  { method:'GET',  path:'/api/safety/incidents',   label:'Список инцидентов' },
+  { method:'GET',  path:'/api/utilities/current',  label:'ЖКХ — текущее' },
+  { method:'GET',  path:'/api/utilities/power',    label:'Только электросеть' },
+  { method:'GET',  path:'/api/ai/quick-check',     label:'Быстрая проверка (без ИИ)' },
+  { method:'GET',  path:'/api/ai/thresholds',      label:'Пороговые значения' },
+  { method:'GET',  path:'/api/ai/health',          label:'Статус Ollama' },
+];
+
+function base() { return document.getElementById('baseUrl').value.replace(/\/$/, ''); }
+
+function renderEndpoints() {
+  const grid = document.getElementById('epGrid');
+  grid.innerHTML = ENDPOINTS.map((ep, i) => `
+    <div class="ep-card" id="ep-${i}">
+      <div class="ep-header">
+        <span class="status-dot" id="dot-${i}"></span>
+        <span class="method ${ep.method.toLowerCase()}">${ep.method}</span>
+        <span class="ep-path">${ep.path}</span>
+      </div>
+      <div class="ep-label">${ep.label}</div>
+      <button class="ep-btn" id="epbtn-${i}" onclick="testEndpoint(${i})">Проверить</button>
+    </div>
+  `).join('');
+}
+
+async function testEndpoint(i) {
+  const ep = ENDPOINTS[i];
+  const btn = document.getElementById(`epbtn-${i}`);
+  const dot = document.getElementById(`dot-${i}`);
+  btn.classList.add('loading');
+  btn.textContent = 'Запрос...';
+  dot.className = 'status-dot loading';
+
+  const t0 = Date.now();
+  try {
+    const r = await fetch(base() + ep.path);
+    const elapsed = Date.now() - t0;
+    const data = await r.json();
+    dot.className = 'status-dot ' + (r.ok ? 'ok' : 'err');
+    showResponse(ep.method + ' ' + ep.path, r.status, elapsed, data);
+    btn.textContent = r.ok ? 'OK ' + r.status : 'Ошибка ' + r.status;
+  } catch(e) {
+    dot.className = 'status-dot err';
+    showResponse(ep.method + ' ' + ep.path, 0, Date.now()-t0, {error: e.message});
+    btn.textContent = 'Нет связи';
+  }
+  btn.classList.remove('loading');
+}
+
+function showResponse(title, status, elapsed, data) {
+  document.getElementById('rpEmpty').style.display = 'none';
+  const body = document.getElementById('rpBody');
+  body.style.display = 'block';
+  document.getElementById('rpTitle').textContent = title;
+  document.getElementById('rpTime').textContent = elapsed + ' мс';
+
+  const st = document.getElementById('rpStatus');
+  st.style.display = 'inline-block';
+  st.textContent = status ? 'HTTP ' + status : 'Ошибка сети';
+  st.className = 'rp-status ' + (!status ? 's5xx' : status < 300 ? 's200' : status < 500 ? 's4xx' : 's5xx');
+
+  body.textContent = JSON.stringify(data, null, 2);
+}
+
+let demoData = null;
+
+async function loadDemo() {
+  const btn = document.getElementById('btnDemo');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Загрузка...';
+  try {
+    const r = await fetch(base() + '/api/ai/demo-data');
+    demoData = await r.json();
+    document.getElementById('demoDataPre').textContent = JSON.stringify(demoData, null, 2);
+    document.getElementById('demoDataBox').style.display = 'block';
+    document.getElementById('btnAnalyze').disabled = false;
+    btn.textContent = 'Обновить демо-данные';
+  } catch(e) {
+    btn.textContent = 'Ошибка — бэкенд не запущен?';
+  }
+  btn.disabled = false;
+}
+
+async function runAnalyze() {
+  if (!demoData) return;
+  const btn = document.getElementById('btnAnalyze');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Ollama думает...';
+  document.getElementById('aiResultBox').style.display = 'none';
+
+  try {
+    const t0 = Date.now();
+    const r = await fetch(base() + '/api/ai/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(demoData),
+    });
+    const elapsed = Date.now() - t0;
+    const data = await r.json();
+    renderAiResult(data, elapsed);
+    document.getElementById('aiResultBox').style.display = 'block';
+  } catch(e) {
+    document.getElementById('aiResult').innerHTML = `
+      <div class="ai-status-bar critical">Ошибка: ${e.message}</div>`;
+    document.getElementById('aiResultBox').style.display = 'block';
+  }
+  btn.textContent = 'Запустить ИИ анализ';
+  btn.disabled = false;
+}
+
+function renderAiResult(d, elapsed) {
+  const statusMap = { 'НОРМАЛЬНО': 'normal', 'ВНИМАНИЕ': 'warning', 'КРИТИЧНО': 'critical' };
+  const sevMap = { 'ВЫСОКИЙ': 'high', 'СРЕДНИЙ': 'medium', 'НИЗКИЙ': 'low' };
+  const statusCls = statusMap[d.status] || 'warning';
+
+  const alertsHtml = (d.alerts || []).map(a => `
+    <div class="alert-item">
+      <span class="alert-sev ${sevMap[a.severity] || 'low'}">${a.severity || '—'}</span>
+      <div>
+        <div class="alert-text">${a.message || ''}</div>
+        <div class="alert-cat">${a.category || ''}${a.affected_zone ? ' · ' + a.affected_zone : ''}</div>
+      </div>
+    </div>`).join('') || '<div style="color:var(--text3);font-size:13px">Алертов нет</div>';
+
+  const recsHtml = (d.recommendations || []).map(r => `
+    <div class="rec-item">
+      <div>${r.action || ''}</div>
+      <div class="rec-meta">${r.responsible ? r.responsible : ''}${r.deadline ? ' · ' + r.deadline : ''}</div>
+    </div>`).join('') || '<div style="color:var(--text3);font-size:13px">Нет рекомендаций</div>';
+
+  const scores = d.scores || {};
+  const scLabels = { transport: 'Транспорт', ecology: 'Экология', safety: 'Безопасность', utilities: 'ЖКХ' };
+  const scMap = { normal: 'Норма', warning: 'Внимание', critical: 'Критично', undefined: '—' };
+  const scoresHtml = Object.entries(scLabels).map(([k, label]) => {
+    const val = scores[k] || 'unknown';
+    return `<div class="score-card ${val}">
+      <div class="sc-label">${label}</div>
+      <div class="sc-val">${scMap[val] || val}</div>
+    </div>`;
+  }).join('');
+
+  const aiUsed = d.ai_used !== false;
+  const modelTag = aiUsed
+    ? `<span class="tag">${d.model_used || 'ИИ'}</span>`
+    : `<span class="tag">Без ИИ (правила)</span>`;
+
+  document.getElementById('aiResult').innerHTML = `
+    <div class="ai-status-bar ${statusCls}">
+      Статус: ${d.status || '—'}
+      &nbsp;&nbsp;${modelTag}
+      &nbsp;&nbsp;<span class="tag">${elapsed} мс</span>
+    </div>
+    <div class="ai-body">
+      <div>
+        <div class="ai-section-label">Резюме</div>
+        <div class="ai-summary">${d.summary || '—'}</div>
+      </div>
+      <div>
+        <div class="ai-section-label">Оценка по сферам</div>
+        <div class="scores-grid">${scoresHtml}</div>
+      </div>
+      <div>
+        <div class="ai-section-label">Приоритетное действие</div>
+        <div class="priority-box">${d.priority_action || '—'}</div>
+      </div>
+      ${d.alerts && d.alerts.length ? `
+      <div>
+        <div class="ai-section-label">Алерты (${d.alerts.length})</div>
+        <div class="alert-list">${alertsHtml}</div>
+      </div>` : ''}
+      ${d.recommendations && d.recommendations.length ? `
+      <div>
+        <div class="ai-section-label">Рекомендации (${d.recommendations.length})</div>
+        <div class="rec-list">${recsHtml}</div>
+      </div>` : ''}
+    </div>`;
+}
+
+async function checkOllama() {
+  const badge = document.getElementById('ollamaBadge');
+  try {
+    const r = await fetch(base() + '/api/ai/health');
+    const d = await r.json();
+    if (d.ollama_online && d.model_available) {
+      badge.textContent = 'Ollama OK · ' + d.model_name;
+      badge.className = 'ollama-badge ok';
+    } else if (d.ollama_online) {
+      badge.textContent = 'Ollama OK · модель не загружена';
+      badge.className = 'ollama-badge err';
+    } else {
+      badge.textContent = 'Ollama недоступен';
+      badge.className = 'ollama-badge err';
+    }
+  } catch(e) {
+    if (e.message.includes('fetch')) {
+      badge.textContent = 'Бэкенд не запущен';
+    } else {
+      badge.textContent = 'Ollama недоступен';
+    }
+    badge.className = 'ollama-badge err';
+  }
+}
+
+renderEndpoints();
+checkOllama();
+document.getElementById('baseUrl').addEventListener('change', checkOllama);
+</script>
+</body>
+</html>
