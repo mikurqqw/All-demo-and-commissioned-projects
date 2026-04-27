@@ -1,0 +1,12 @@
+.nav-link.active-custom {
+  background-color: #3366ff !important;
+  color: white !important;
+  border-radius: 10px;
+}
+.text-secondary-custom {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.text-secondary-custom:hover {
+  color: var(--color-primary);
+}

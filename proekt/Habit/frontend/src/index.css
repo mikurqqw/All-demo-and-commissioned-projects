@@ -1,0 +1,95 @@
+/* frontend/src/index.css */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  /* Светлая тема */
+  --bg-color: #f4f7fe;
+  --card-bg: #ffffff;
+  --text-main: #2b3674;
+  --text-muted: #a3aed0;
+  --primary-accent: #4318ff;
+  --success-color: #01b574;
+  --danger-color: #ee5d50;
+
+  --card-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+  --border-radius: 20px;
+  --transition: all 0.3s ease-in-out;
+}
+
+[data-theme="dark"] {
+  /* Темная тема */
+  --bg-color: #0b1437;
+  --card-bg: #111c44;
+  --text-main: #ffffff;
+  --text-muted: #a3aed0;
+  --card-shadow: 0px 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: "Inter", sans-serif; /* Рекомендую подключить Google Fonts */
+  transition: var(--transition);
+  margin: 0;
+  padding: 0;
+}
+
+/* Глобальные классы для карточек */
+.custom-card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  padding: 24px;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn-primary-custom {
+  background-color: var(--primary-accent);
+  color: white;
+  border-radius: 12px;
+  padding: 10px 20px;
+  border: none;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary-custom:hover {
+  opacity: 0.9;
+}
+
+.form-control-custom {
+  background-color: transparent;
+  border: 1px solid var(--text-muted);
+  border-radius: 12px;
+  color: var(--text-main);
+}
+.form-control-custom:focus {
+  border-color: var(--primary-accent);
+  box-shadow: none;
+  color: var(--text-main);
+}
+
+/* ... (твой старый код выше) ... */
+
+/* Анимация для огонька стрик-дней */
+@keyframes fireFlicker {
+  0% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2) rotate(3deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.fire-emoji {
+  display: inline-block;
+  animation: fireFlicker 1.2s infinite ease-in-out alternate;
+  transform-origin: bottom center;
+}

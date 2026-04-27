@@ -1,0 +1,791 @@
+{
+    "users": {
+        "admin": {
+            "phone": "+77776666752",
+            "password": "admin",
+            "role": "ADMIN",
+            "balance": 0.0,
+            "cards": [],
+            "transactions": [],
+            "notifications": [
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                },
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                }
+            ],
+            "goals": [],
+            "investments": []
+        },
+        "director": {
+            "phone": "+70001112233",
+            "password": "director",
+            "role": "DIRECTOR",
+            "balance": 1500000.0,
+            "cards": [],
+            "transactions": [],
+            "notifications": [
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                },
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                },
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                },
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                }
+            ],
+            "goals": [],
+            "investments": []
+        },
+        "user": {
+            "phone": "+77001112233",
+            "password": "user",
+            "role": "USER",
+            "balance": 5000.0,
+            "cards": [],
+            "transactions": [],
+            "notifications": [],
+            "goals": [],
+            "investments": []
+        },
+        "test": {
+            "phone": "+7",
+            "password": "test",
+            "role": "USER",
+            "balance": 120.0,
+            "cards": [],
+            "transactions": [
+                {
+                    "title": "Пополнение счета",
+                    "amount": 120.0,
+                    "type": "income",
+                    "date": "2026-04-08",
+                    "icon": "💵"
+                }
+            ],
+            "notifications": [
+                {
+                    "text": "Вход выполнен. IP: 127.0.0.1",
+                    "read": false
+                },
+                {
+                    "text": "Добро пожаловать в Bars Bank!",
+                    "read": false
+                }
+            ],
+            "goals": [
+                {
+                    "name": "на машину",
+                    "current": 0.0,
+                    "target": 13000.0
+                }
+            ],
+            "investments": []
+        }
+    },
+    "logs": [
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:07:44"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:07:56"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:08:06"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:08:16"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:08:23"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:08:37"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:13:51"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:13:54"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:13:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:01"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:02"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:02"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "ATTACK_DETECTED",
+            "status": "Warning: Bruteforce (>3 fails)",
+            "timestamp": "01:14:02"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:02"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "SYSTEM_BAN",
+            "status": "Banned 1 minute (>10 fails)",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:14:03"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:14:04"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:14:04"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:14:04"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:14:10"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "STAFF BRUTEFORCE PREVENTED",
+            "timestamp": "01:14:13"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "STAFF BRUTEFORCE PREVENTED",
+            "timestamp": "01:14:28"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:18:33"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:18:35"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:18:43"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:18:51"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:18:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "SYSTEM_BAN",
+            "status": "Banned 1 minute (>10 fails)",
+            "timestamp": "01:18:57"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "01:18:57"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:57"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:58"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:59"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "01:18:59"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:19:03"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:20:05"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:24:13"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:24:16"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:24:22"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:24:25"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "01:26:37"
+        },
+        {
+            "user": "admin",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (ADMIN)",
+            "timestamp": "01:26:40"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "01:26:42"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "23:07:32"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "23:07:46"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "23:08:49"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:52"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:53"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "ATTACK_DETECTED",
+            "status": "Warning: Bruteforce (>3 fails)",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:54"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:55"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "SYSTEM_BAN",
+            "status": "Banned 1 minute (>10 fails)",
+            "timestamp": "23:08:55"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "23:08:55"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "23:08:55"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "23:08:55"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "23:08:55"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "00:54:06"
+        },
+        {
+            "user": "test1",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:54:09"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:54:14"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "REGISTER",
+            "status": "SUCCESS",
+            "timestamp": "00:54:23"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (USER)",
+            "timestamp": "00:54:39"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "00:56:27"
+        },
+        {
+            "user": "director",
+            "ip": "127.0.0.1",
+            "action": "LOGIN",
+            "status": "SUCCESS (DIRECTOR)",
+            "timestamp": "00:56:37"
+        },
+        {
+            "user": "SYSTEM",
+            "ip": "127.0.0.1",
+            "action": "HANDSHAKE",
+            "status": "SUCCESS",
+            "timestamp": "00:56:40"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:43"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "ATTACK_DETECTED",
+            "status": "Warning: Bruteforce (>3 fails)",
+            "timestamp": "00:56:44"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:44"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:44"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "SYSTEM_BAN",
+            "status": "Banned 1 minute (>10 fails)",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "AUTH_FAILED",
+            "status": "Critical: Unauthorized access attempt",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "00:56:45"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "00:56:46"
+        },
+        {
+            "user": "test",
+            "ip": "127.0.0.1",
+            "action": "BLOCKED",
+            "status": "BRUTEFORCE PREVENTED",
+            "timestamp": "00:56:46"
+        }
+    ],
+    "failed_attempts": [
+        {
+            "ts": 1775591649.659825,
+            "ip": "127.0.0.1",
+            "user": "test1"
+        },
+        {
+            "ts": 1775591654.385377,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591803.789395,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591804.733563,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591804.87701,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591805.041427,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591805.205304,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591805.367402,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591805.53486,
+            "ip": "127.0.0.1",
+            "user": "test"
+        },
+        {
+            "ts": 1775591805.699055,
+            "ip": "127.0.0.1",
+            "user": "test"
+        }
+    ],
+    "attackers_ips": [
+        "127.0.0.1"
+    ]
+}

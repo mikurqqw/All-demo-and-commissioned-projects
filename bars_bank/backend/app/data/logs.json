@@ -1,0 +1,210 @@
+[
+    {
+        "timestamp": "2026-04-02T12:41:47.576670",
+        "username": "ivan",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - USER NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T12:41:55.605425",
+        "username": "ivan",
+        "ip": "127.0.0.1",
+        "action": "REGISTER",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T12:41:57.545116",
+        "username": "ivan",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "ALLOW",
+        "risk_score": 30
+    },
+    {
+        "timestamp": "2026-04-02T12:48:54.926990",
+        "username": "ivan",
+        "ip": "127.0.0.1",
+        "action": "REGISTER",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T12:57:22.349698",
+        "username": "ivan",
+        "ip": "127.0.0.1",
+        "action": "REGISTER",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:04.881956",
+        "username": "1",
+        "ip": "127.0.0.1",
+        "action": "STAFF_LOGIN",
+        "result": "DENIED",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:09.558699",
+        "username": "admin",
+        "ip": "127.0.0.1",
+        "action": "STAFF_LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:24.264811",
+        "username": "admin",
+        "ip": "127.0.0.1",
+        "action": "STAFF_LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:31.830355",
+        "username": "a",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:34.067300",
+        "username": "a",
+        "ip": "127.0.0.1",
+        "action": "REGISTER",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:35.687715",
+        "username": "a",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:51.612931",
+        "username": "a",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:55.677089",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:56.283432",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:56.487498",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:56.653478",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:56.803313",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:56.965827",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:57.122644",
+        "username": "f",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - NOT FOUND",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:46:58.567812",
+        "username": "a",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:54:15.763620",
+        "username": "ad",
+        "ip": "127.0.0.1",
+        "action": "REGISTER",
+        "result": "PHONE: +7 777 666 6767",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:56:47.113669",
+        "username": "\u0444\u0432",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - INVALID CREDENTIALS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:56:55.770136",
+        "username": "ad",
+        "ip": "127.0.0.1",
+        "action": "REGISTER",
+        "result": "SUCCESS - PHONE: +77777577543",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:56:58.259432",
+        "username": "ad",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:57:00.853336",
+        "username": "ad",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "FAILED - INVALID CREDENTIALS",
+        "risk_score": 0
+    },
+    {
+        "timestamp": "2026-04-02T14:57:03.176068",
+        "username": "ad",
+        "ip": "127.0.0.1",
+        "action": "LOGIN",
+        "result": "SUCCESS",
+        "risk_score": 0
+    }
+]
